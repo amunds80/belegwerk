@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belegwerk Buchhaltung</title>
+<meta name="description" content="Belegwerk: Buchhaltungs- und Rechnungssoftware für kleine und mittlere Unternehmen in Deutschland. In Entwicklung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: eine schmale Spalte wie ein Kontoblatt; ein Buchungssatz als einziges Schaustück */
+:root {
+  --bg: #f4f7f7;
+  --surface: #ffffff;
+  --fg: #16262b;
+  --muted: #566a70;
+  --rule: #d3dde0;
+  --accent: #1d5f6e;
+  --accent-soft: #e2eef0;
+  --warn: #8a5a00;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1a1d; --surface: #152428; --fg: #e3ecee; --muted: #93a8ad;
+    --rule: #2a3d42; --accent: #6fc1d1; --accent-soft: #1b3439; --warn: #e0b35a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1a1d; --surface: #152428; --fg: #e3ecee; --muted: #93a8ad;
+  --rule: #2a3d42; --accent: #6fc1d1; --accent-soft: #1b3439; --warn: #e0b35a;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 1rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 44rem; margin: 0 auto; padding-block: 3.5rem 4rem; display: grid; gap: 3rem; }
+header { display: grid; gap: 1rem; }
+.mark { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 span { color: var(--accent); }
+.lead { font-size: 1.15rem; color: var(--fg); margin: 0; max-width: 36rem; }
+.status { display: inline-flex; align-items: center; gap: .5rem; width: fit-content;
+  font-size: .85rem; font-weight: 600; color: var(--warn);
+  border: 1px solid currentColor; border-radius: 999px; padding: .2rem .75rem; }
+.status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+h2 { font-family: var(--f-display); font-weight: 500; font-size: 1.35rem; margin: 0 0 .75rem; text-wrap: balance; }
+section p { margin: 0 0 .75rem; max-width: 65ch; }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+li::marker { color: var(--accent); }
+.small { font-size: .88rem; color: var(--muted); }
+
+.beleg { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.beleg-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem;
+  padding: .75rem 1rem; border-bottom: 1px solid var(--rule); background: var(--accent-soft);
+  font-family: var(--f-mono); font-size: .82rem; color: var(--muted); }
+.beleg-kopf b { color: var(--fg); font-weight: 500; }
+.tabelle { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-family: var(--f-mono); font-size: .88rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .55rem 1rem; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-weight: 500; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.betrag, th.betrag { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+tfoot td { font-weight: 500; border-top: 2px solid var(--fg); }
+.beleg-fuss { padding: .6rem 1rem; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--rule); }
+
+.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; }
+.zwei > * { min-width: 0; }
+footer { border-top: 1px solid var(--rule); padding-top: 1.25rem; font-size: .85rem; color: var(--muted); display: grid; gap: .35rem; }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="mark">Belegwerk · Arbeitstitel</div>
+    <h1>Buchhaltung für kleine Unternehmen in <span>Deutschland</span></h1>
+    <p class="lead">Rechnungen schreiben, Belege buchen und die Umsatzsteuer melden, in einem Programm. GoBD-konform, mit E-Rechnung nach XRechnung und ZUGFeRD.</p>
+    <div class="status">In Entwicklung · noch keine Veröffentlichung</div>
+  </header>
+
+  <section aria-labelledby="buchung">
+    <h2 id="buchung">So bucht Belegwerk eine Ausgangsrechnung</h2>
+    <div class="beleg">
+      <div class="beleg-kopf">
+        <span>Beleg <b>RE-2027-0001</b></span>
+        <span>SKR03 · Belegdatum <b>15.01.2027</b></span>
+      </div>
+      <div class="tabelle">
+        <table>
+          <thead>
+            <tr><th>Konto</th><th>Bezeichnung</th><th class="betrag">Soll</th><th class="betrag">Haben</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1400</td><td>Forderungen aLuL</td><td class="betrag">1.190,00</td><td class="betrag"></td></tr>
+            <tr><td>8400</td><td>Erlöse 19 % USt</td><td class="betrag"></td><td class="betrag">1.000,00</td></tr>
+            <tr><td>1776</td><td>Umsatzsteuer 19 %</td><td class="betrag"></td><td class="betrag">190,00</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td></td><td>Summe</td><td class="betrag">1.190,00</td><td class="betrag">1.190,00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="beleg-fuss">Rechnung, Buchung und Rechnungsnummer entstehen in einem Schritt. Gebuchte Belege werden nie geändert, nur storniert.</div>
+    </div>
+  </section>
+
+  <div class="zwei">
+    <section aria-labelledby="fertig">
+      <h2 id="fertig">Bereits umgesetzt</h2>
+      <ul>
+        <li>Doppelte Buchführung mit SKR03 und SKR04</li>
+        <li>Unveränderbare Buchungen und Protokoll nach GoBD</li>
+        <li>Rechnungen mit Pflichtangaben nach § 14 UStG, auch § 13b</li>
+        <li>E-Rechnung in UBL und CII, geprüft mit dem KoSIT-Validator</li>
+        <li>Empfang von XRechnung und ZUGFeRD mit Vorsteuerbuchung</li>
+        <li>Export für den Steuerberater (DATEV-Format) und für die Betriebsprüfung</li>
+      </ul>
+    </section>
+    <section aria-labelledby="geplant">
+      <h2 id="geplant">Geplant</h2>
+      <ul>
+        <li>Umsatzsteuer-Voranmeldung über ELSTER (ERiC)</li>
+        <li>Zusammenfassende Meldung über ELSTER</li>
+        <li>Prüfung von USt-IdNrn. beim BZSt</li>
+        <li>Versand von E-Rechnungen über Peppol</li>
+        <li>Lohnabrechnung mit Lohnsteuer-Anmeldung</li>
+      </ul>
+    </section>
+  </div>
+
+  <section aria-labelledby="warum">
+    <h2 id="warum">Für wen</h2>
+    <p>Für Selbstständige und kleine Unternehmen, die ihre Buchhaltung selbst führen und ab 2027 E-Rechnungen ausstellen müssen. Ziel ist ein Programm, das die Meldungen an das Finanzamt direkt übermittelt, statt sie nur vorzubereiten.</p>
+    <p class="small">Belegwerk ist noch nicht verfügbar. Es gibt derzeit keine Kunden und keine Übermittlung an Behörden.</p>
+  </section>
+
+  <footer>
+    <div>Belegwerk · unabhängiges Softwareprojekt</div>
+    <div>Stand: Dezember 2026</div>
+  </footer>
+</div>
+</body>
+</html>
